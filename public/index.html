@@ -261,16 +261,6 @@ h2{font-family:var(--f-display);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.7
 .stat em{font-style:normal;justify-self:start;margin-top:6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--menta);border:1px solid var(--linea-2);border-radius:999px;padding:3px 9px}
 
 /* Soluciones */
-.soluciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:980px){.soluciones{grid-template-columns:minmax(0,1fr)}}
-.sol{display:flex;flex-direction:column;gap:14px;padding:26px;border-radius:22px;background:linear-gradient(165deg,rgba(14,42,72,.7),rgba(6,24,45,.9));border:1px solid var(--linea);min-width:0}
-.sol:first-child,.sol:nth-child(2){border-color:rgba(59,227,176,.35)}
-.sol-etq{align-self:flex-start;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--menta);background:rgba(59,227,176,.08);border:1px solid var(--linea-2);border-radius:999px;padding:4px 10px}
-.sol h3{font-family:var(--f-display);font-weight:600;font-size:22px;margin:0}
-.sol ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;align-content:start}
-.sol li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--texto-2);font-size:15px;line-height:1.45}
-.sol li svg{width:18px;height:18px;color:var(--menta);margin-top:2px}
-.sol .btn{align-self:flex-start}
 
 /* Casos */
 .casos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -479,6 +469,104 @@ footer .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Pueblo de negocios en 3D (sección Soluciones) */
+.pueblo{position:relative;perspective:1300px;perspective-origin:50% 40%;border-radius:22px;overflow:hidden;background:#071a33;aspect-ratio:2752/1536;border:1px solid var(--linea);touch-action:pan-y}
+.pb-cam{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.pb-mundo{position:absolute;inset:0;transform-origin:0 0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.8,.2,1);will-change:transform}
+.pb-img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.pb-foco{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease-out;
+  background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),transparent 0 9%,rgba(2,10,22,.72) 22%)}
+.pueblo.zoom .pb-foco{opacity:1}
+.pb-pines{position:absolute;inset:0;transform:translateZ(70px);transform-style:preserve-3d;pointer-events:none}
+.pin{position:absolute;left:var(--x);top:var(--y);width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:0;padding:0;cursor:pointer;pointer-events:auto;
+  background:var(--menta);color:#021526;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(0,0,0,.7);transition:transform .25s ease-out,background .25s}
+.pin svg{width:18px;height:18px}
+.pin::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--menta);opacity:.6;animation:pinPulso 2.2s ease-out infinite}
+.pin.prop{background:#EAF2F6}
+.pin.prop::before{border-color:#EAF2F6}
+.pin.on{background:var(--cian);transform:scale(1.15)}
+.pin.on::before{border-color:var(--cian)}
+.pin span{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);white-space:nowrap;font:700 13px/1 var(--f-body);color:var(--texto);background:rgba(2,14,28,.88);padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .2s ease-out,transform .2s ease-out;pointer-events:none}
+@media (hover:hover){.pin:hover{transform:scale(1.12)}.pin:hover span,.pin:focus-visible span{opacity:1;transform:translate(-50%,0)}}
+.pin:active{transform:scale(.94)}
+.pin{transition:transform .25s ease-out,background .25s,opacity .3s ease-out}
+.pueblo.zoom .pin{opacity:0;pointer-events:none}
+@keyframes pinPulso{0%{transform:scale(.7);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+.pb-volver{position:absolute;left:14px;top:14px;z-index:3;font:700 14px/1 var(--f-body);color:var(--texto);background:rgba(2,14,28,.85);border:1px solid var(--linea);border-radius:999px;padding:11px 16px;cursor:pointer;min-height:42px}
+.pb-volver:active{transform:scale(.97)}
+.pb-tip{position:absolute;right:14px;bottom:12px;margin:0;font-size:12px;color:var(--texto-2);background:rgba(2,14,28,.7);padding:6px 10px;border-radius:999px;pointer-events:none;transition:opacity .4s}
+.pueblo.zoom .pb-tip,.pueblo.tocado .pb-tip{opacity:0}
+
+.pb-rubros{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.pb-rubros::-webkit-scrollbar{display:none}
+.rubro{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;cursor:pointer;
+  font:700 15px/1 var(--f-body);color:var(--texto);background:rgba(58,184,255,.06);border:1px solid rgba(58,184,255,.28);transition:background .2s,border-color .2s,color .2s,transform .15s ease-out}
+.rubro i{width:8px;height:8px;border-radius:50%;background:#EAF2F6;opacity:.6}
+.rubro.real i{background:var(--menta);opacity:1}
+.rubro[aria-pressed="true"]{background:var(--texto);color:#021526;border-color:var(--texto)}
+.rubro:active{transform:scale(.97)}
+@media (hover:hover){.rubro:hover{border-color:var(--cian)}}
+.pb-leyenda{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--texto-2);margin:4px 2px 0}
+.pb-leyenda span{display:flex;align-items:center;gap:7px}
+.pb-leyenda i{width:8px;height:8px;border-radius:50%;background:var(--menta)}
+.pb-leyenda span+span i{background:#EAF2F6;opacity:.6}
+
+.pb-panel{margin-top:22px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(22px,3.4vw,40px);border-radius:22px;background:var(--panel-solid);border:1px solid var(--linea);min-height:420px}
+.pb-panel.real{border-color:var(--linea-2)}
+.pb-txt{display:grid;gap:14px;align-content:start}
+.pb-estado{font-size:14px;font-weight:700;color:var(--menta);margin:0}
+.pb-panel.prop .pb-estado{color:#F3C969}
+.pb-panel h3{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.pb-panel .pb-dolor{margin:0;color:var(--texto-2);font-size:16px;max-width:52ch}
+.pb-panel ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.pb-panel li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.45}
+.pb-panel li svg{width:18px;height:18px;color:var(--menta);margin-top:2px}
+.pb-panel.prop li svg{color:#F3C969}
+.pb-dato{display:flex;gap:22px;flex-wrap:wrap;margin:6px 0 0}
+.pb-dato div{display:grid}
+.pb-dato b{font-family:var(--f-display);font-size:28px;line-height:1.1;color:var(--texto)}
+.pb-dato span{font-size:13px;color:var(--texto-2);max-width:18ch}
+.pb-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+/* Abanico 3D de capturas reales */
+.pb-media{perspective:900px;min-height:360px;display:grid;place-items:center;position:relative}
+.abanico{position:relative;width:min(100%,420px);height:360px;transform-style:preserve-3d;transition:transform .5s ease-out}
+.abanico figure{position:absolute;left:50%;top:50%;margin:0;width:min(46%,180px);transform-style:preserve-3d;transition:transform .8s cubic-bezier(.22,.8,.2,1),opacity .6s ease-out}
+.abanico img{display:block;width:100%;height:auto;border-radius:16px;border:3px solid #0d2340;background:#0d2340;box-shadow:0 30px 50px -20px rgba(0,0,0,.8)}
+.abanico figcaption{font-size:12px;color:var(--texto-2);text-align:center;margin-top:8px}
+.abanico figure:nth-child(1){transform:translate(-135%,-50%) rotateY(28deg) translateZ(-40px)}
+.abanico figure:nth-child(2){transform:translate(-50%,-52%) translateZ(60px);z-index:2}
+.abanico figure:nth-child(3){transform:translate(35%,-50%) rotateY(-28deg) translateZ(-40px)}
+.abanico.entra figure{opacity:0;transform:translate(-50%,-40%) rotateX(30deg) translateZ(-120px)}
+.abanico.ancho figure{width:min(62%,260px)}
+.abanico.ancho figure:nth-child(1){transform:translate(-110%,-62%) rotateY(22deg) translateZ(-30px)}
+.abanico.ancho figure:nth-child(3){transform:translate(10%,-38%) rotateY(-22deg) translateZ(-30px)}
+/* Propuesta: maqueta del rubro dibujada en CSS 3D */
+.maqueta{position:relative;width:min(100%,380px);aspect-ratio:1;display:grid;place-items:center;perspective:900px}
+.maqueta .vista{width:100%;aspect-ratio:1;border-radius:20px;background-repeat:no-repeat;background-color:#071a33;box-shadow:0 30px 60px -25px rgba(0,0,0,.85);transform:rotateX(12deg) rotateY(-14deg);transition:transform .6s ease-out}
+.maqueta .sello{position:absolute;z-index:2;right:-6px;bottom:18px;transform:rotate(-4deg);background:#F3C969;color:#021526;font:800 15px/1.2 var(--f-body);padding:12px 16px;border-radius:14px;max-width:190px}
+@media (max-width:860px){
+  .pb-panel{grid-template-columns:minmax(0,1fr);min-height:0}
+  .pb-media{order:-1;min-height:300px}
+  .abanico{height:300px}
+  .abanico figure{width:min(34%,140px)}
+  .abanico figure:nth-child(1){transform:translate(-128%,-48%) rotateY(26deg) translateZ(-30px)}
+  .abanico figure:nth-child(3){transform:translate(28%,-48%) rotateY(-26deg) translateZ(-30px)}
+  .maqueta{width:min(100%,300px)}
+}
+@media (max-width:560px){
+  .pueblo{border-radius:16px}
+  .pin{width:34px;height:34px;margin:-17px 0 0 -17px}
+  .pin svg{width:15px;height:15px}
+  .pb-tip{display:none}
+  .pb-volver{left:10px;top:10px;font-size:13px;padding:10px 14px;min-height:40px}
+  .pb-panel{padding:20px 18px}
+  .pb-acc .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .pb-cam,.pb-mundo,.abanico figure,.maqueta .vista{transition:none}
+  .pin::before{animation:none}
+}
 </style>
 
 <div class="progreso" id="progreso" aria-hidden="true"></div>
@@ -637,56 +725,29 @@ footer .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
     </div></div>
   </section>
 
-  <section class="bloque tinte" id="soluciones">
+  <section class="bloque tinte" id="soluciones" aria-labelledby="t-pueblo">
     <div class="wrap"><div class="in">
       <div class="cab">
         <p class="ceja">Soluciones</p>
-        <h2>Elige tu tipo de negocio</h2>
-        <p class="lead">Partimos de lo que ya funcionó en negocios como el tuyo, y lo adaptamos a tu caso.</p>
+        <h2 id="t-pueblo">Toca tu negocio y mira lo que hacemos</h2>
+        <p class="lead">Cada rubro tiene sus propios problemas. Elige el tuyo: si ya trabajamos con uno igual, te mostramos el caso real; si no, lo que haríamos contigo.</p>
       </div>
-      <div class="soluciones">
-        <article class="sol">
-          <span class="sol-etq">Probado en Hotel D' Confort</span>
-          <h3>Hoteles y hospedajes</h3>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Asistente con IA en WhatsApp las 24 horas</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Reservas que se guardan solas en Google Sheets</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Logo e imagen de marca</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Facebook y TikTok desde cero</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Video promocional del hotel</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Flyers de habitaciones y catálogo con QR</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Alta en Google, Booking y Agoda</span></li>
-</ul>
-          <a class="btn btn-sec" href="portafolio/dconfort/">Ver el caso del hotel</a>
-        </article>
-        <article class="sol">
-          <span class="sol-etq">Probado en una flota de Huancayo</span>
-          <h3>Flotas de taxis y transporte</h3>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Vencimientos de SOAT, revisión técnica y licencias en un semáforo</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Avisos por WhatsApp 30, 15, 7 y 1 día antes</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cuenta semanal de cada chofer: pagos completos o parciales</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Deuda acumulada que se suma sola</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cierre de cuentas cada lunes en tu WhatsApp</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>App en el celular, sin descargar de tiendas</span></li>
-          </ul>
-          <a class="btn btn-sec" href="portafolio/flota/">Ver Control de Flota</a>
-        </article>
-        <article class="sol">
-          <span class="sol-etq">Para cualquier negocio</span>
-          <h3>Tiendas, restaurantes y servicios</h3>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Automatización de tareas repetitivas</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Reportes de ventas, gastos y clientes</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Contenido con IA para tus redes</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Asistentes virtuales en WhatsApp y web</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Inventarios y caja diaria en Google Sheets</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Páginas web y alta en Rappi o Llamafood</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Asesoría para acceder a créditos</span></li>
-          </ul>
-          <a class="btn btn-pri" href="https://wa.me/51926711682?text=Hola%20SolutionIA%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Agenda tu cita</a>
-        </article>
+
+      <div class="pueblo" id="pueblo">
+        <div class="pb-cam" id="pbCam">
+          <div class="pb-mundo" id="pbMundo">
+            <img class="pb-img" src="img/pueblo-1280.webp" srcset="img/pueblo-1280.webp 1280w, img/pueblo-2200.webp 2200w" sizes="(max-width:1240px) 100vw, 1240px" alt="Ilustración de Nexi, el asistente de SolutionIA, junto a un hospedaje, una bodega, un salón de belleza, una pollería, una boutique y un taller conectados entre sí" width="2752" height="1536" loading="lazy" decoding="async">
+            <div class="pb-foco" id="pbFoco" aria-hidden="true"></div>
+            <div class="pb-pines" id="pbPines"></div>
+          </div>
+        </div>
+        <button class="pb-volver" id="pbVolver" type="button" hidden>Ver todos los negocios</button>
+        <p class="pb-tip" id="pbTip" aria-hidden="true">Mueve el dedo o el mouse sobre la escena</p>
       </div>
+
+      <div class="pb-rubros" id="pbRubros" role="group" aria-label="Elige tu tipo de negocio"></div>
+
+      <article class="pb-panel" id="pbPanel" aria-live="polite"></article>
     </div></div>
   </section>
 
@@ -1448,6 +1509,175 @@ footer .mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em}
     new IntersectionObserver(function(en){ visible = en[0].isIntersecting; if(visible) arrancar(); else corriendo = false; }).observe(esc);
   }
   resize();
+})();
+</script>
+
+<script>
+/* Pueblo de negocios 3D: pines sobre la escena, cámara que vuela al edificio y panel con lo hecho o propuesto */
+(function(){
+  var pueblo=document.getElementById('pueblo'); if(!pueblo) return;
+  var cam=document.getElementById('pbCam'), mundo=document.getElementById('pbMundo'), foco=document.getElementById('pbFoco');
+  var pinesBox=document.getElementById('pbPines'), rubrosBox=document.getElementById('pbRubros'), panel=document.getElementById('pbPanel');
+  var volver=document.getElementById('pbVolver');
+  var WA='https://wa.me/51926711682?text=';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var MAS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var WAICO='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 5-1.3A9.8 9.8 0 1 0 12 2.2zm4.4 11.8c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>';
+
+  /* x,y = centro del edificio en la imagen (%); px,py = donde va el pin */
+  var R=[
+    {id:'hospedaje',nombre:'Hospedaje',art:'un',x:9,y:67,px:11,py:57,z:2.3,real:true,
+     estado:'Caso real · Hotel D’ Confort, La Merced',
+     titulo:'Un hotel que responde y vende solo, de día y de noche',
+     dolor:'D’ Confort atendía todo a mano y casi no aparecía en internet. Esto es lo que ya funciona hoy en su WhatsApp y sus redes.',
+     hechos:['Asistente con IA en el WhatsApp del hotel, las 24 horas','Reservas que se guardan solas en Google Sheets','Logo nuevo, Facebook y TikTok desde cero','Video promocional y flyers de habitaciones','Catálogo de productos con QR en cada habitación','Alta en Google, Booking y Agoda'],
+     datos:[['24/7','atención en WhatsApp'],['127','me gusta en TikTok en una semana'],['6','habitaciones con catálogo']],
+     fotos:[['portafolio/dconfort/img/tiktok-ahora.webp','TikTok nuevo'],['portafolio/dconfort/img/asistente-chat.webp','Asistente en WhatsApp'],['portafolio/dconfort/img/catalogo-qr.webp','Catálogo con QR']],
+     caso:'portafolio/dconfort/',casoTxt:'Ver el caso completo',
+     msg:'Hola SolutionIA, tengo un hospedaje y quiero lo mismo que hicieron con D’ Confort'},
+    {id:'transporte',nombre:'Transporte',x:80,y:47,px:79,py:52,z:2,real:true,
+     estado:'Caso real · Flota de taxis en Huancayo (en implementación)',
+     titulo:'Una flota de taxis que ya no se olvida de nada',
+     dolor:'SOAT vencidos, choferes que deben y cuentas en cuaderno. Le hicimos una app al dueño que le avisa todo por WhatsApp.',
+     hechos:['Vencimientos de SOAT, revisión técnica y licencias en un semáforo','Avisos por WhatsApp 30, 15, 7 y 1 día antes','Cuenta semanal de cada chofer, con pagos parciales','Deuda acumulada que se suma sola','Cierre de cuentas cada lunes en tu WhatsApp','App en el celular, sin descargar de tiendas'],
+     datos:[['30·15·7·1','días de aviso antes de vencer'],['Lunes','cierre de cuentas automático']],
+     fotos:[['portafolio/flota/img/app-cuentas.webp','Cuentas de choferes'],['portafolio/flota/img/app-flota.webp','Semáforo de la flota'],['portafolio/flota/img/app-ficha.webp','Ficha del vehículo']],
+     caso:'portafolio/flota/',casoTxt:'Ver Control de Flota',
+     msg:'Hola SolutionIA, tengo vehículos/taxis y quiero el Control de Flota'},
+    {id:'bodega',nombre:'Bodega',art:'una',x:21,y:81,px:20.5,py:72,z:2.4,
+     titulo:'Tu bodega con inventario y caja que cuadran solos',
+     dolor:'Lo que más pierde una bodega es lo que no se anota: fiados, productos que se acaban y caja que no cuadra.',
+     hechos:['Inventario y caja diaria en Google Sheets, desde el celular','Aviso cuando un producto se está acabando','Catálogo con botón “Pedir por WhatsApp”','Asistente que toma pedidos por WhatsApp','Tu bodega en Google Maps','Asesoría para acceder a un crédito'],
+     msg:'Hola SolutionIA, tengo una bodega y quiero ser el primero en trabajar con ustedes'},
+    {id:'salon',nombre:'Salón de belleza',art:'un',x:37,y:77,px:38,py:68,z:2.4,
+     titulo:'Citas que se agendan solas mientras atiendes',
+     dolor:'Con las manos ocupadas no puedes contestar el WhatsApp, y cada mensaje sin responder es una clienta que se va a otro salón.',
+     hechos:['Asistente con IA que responde precios y agenda citas','Citas registradas en Google Sheets','Catálogo de servicios con fotos de tus trabajos','Videos para TikTok y Reels de tus antes y después','Instagram y Facebook ordenados','Tu salón en Google Maps'],
+     msg:'Hola SolutionIA, tengo un salón de belleza y quiero ser el primero en trabajar con ustedes'},
+    {id:'polleria',nombre:'Pollería',art:'una',x:48,y:66,px:47,py:57,z:2.4,
+     titulo:'Más pedidos por delivery, sin colgar el teléfono',
+     dolor:'En hora punta el teléfono no para y se pierden pedidos. Que el WhatsApp tome la orden y la cocina solo prepare.',
+     hechos:['Carta digital con QR y precios en soles','Asistente que toma pedidos por WhatsApp','Alta en Rappi y Llamafood','Página web para que te encuentren','Caja diaria y reporte de ventas','Contenido y videos para redes'],
+     msg:'Hola SolutionIA, tengo una pollería/restaurante y quiero ser el primero en trabajar con ustedes'},
+    {id:'boutique',nombre:'Boutique',art:'una',x:62,y:83,px:61.5,py:74,z:2.4,
+     titulo:'Tu ropa vendiéndose por WhatsApp y TikTok',
+     dolor:'Tus clientas preguntan “¿hay en talla M?” todo el día. Un catálogo y un asistente les responden al instante.',
+     hechos:['Catálogo digital con botón “Pedir por WhatsApp”','Asistente que responde tallas, colores y precios','Inventario por prenda y talla en Google Sheets','Videos para TikTok y Reels de tus prendas','Instagram y Facebook ordenados','Página web de tu tienda'],
+     msg:'Hola SolutionIA, tengo una boutique/tienda de ropa y quiero ser el primero en trabajar con ustedes'},
+    {id:'taller',nombre:'Taller',art:'un',x:94,y:70,px:91.5,py:62,z:2.4,
+     titulo:'Clientes que vuelven a su mantenimiento',
+     dolor:'Un cliente que no regresa a su cambio de aceite es una venta perdida. Con lo que construimos para la flota de taxis, tu taller le avisa a tiempo.',
+     hechos:['Registro de cada cliente y su vehículo','Aviso por WhatsApp cuando toca mantenimiento','Cuentas de trabajos pagados y por cobrar','Asistente que responde y agenda turnos','Tu taller en Google Maps','Asesoría para financiar equipos'],
+     msg:'Hola SolutionIA, tengo un taller y quiero ser el primero en trabajar con ustedes'}
+  ];
+
+  /* Pines y botones */
+  R.forEach(function(r){
+    var p=document.createElement('button'); p.type='button'; p.className='pin'+(r.real?'':' prop');
+    p.style.setProperty('--x',r.px+'%'); p.style.setProperty('--y',r.py+'%');
+    p.innerHTML=MAS+'<span>'+r.nombre+(r.real?' · caso real':'')+'</span>';
+    p.setAttribute('aria-label',r.nombre); p.dataset.id=r.id; p.tabIndex=-1;
+    p.addEventListener('click',function(){elegir(r.id,true)}); pinesBox.appendChild(p);
+    var b=document.createElement('button'); b.type='button'; b.className='rubro'+(r.real?' real':'');
+    b.innerHTML='<i aria-hidden="true"></i>'+r.nombre; b.dataset.id=r.id; b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){elegir(r.id,true)}); rubrosBox.appendChild(b);
+  });
+  var ley=document.createElement('p'); ley.className='pb-leyenda';
+  ley.innerHTML='<span><i></i>Caso real</span><span><i></i>Propuesta: sé el primero</span>';
+  rubrosBox.insertAdjacentElement('afterend',ley);
+
+  /* Cámara */
+  var pbImg=pueblo.querySelector('.pb-img'), hd=0;
+  var act=null, tilt={x:0,y:0}, objetivo={x:0,y:0}, tocado=false;
+  function encuadre(r){
+    if(!r){mundo.style.transform='translate(0,0) scale(1.04)';mundo.style.transformOrigin='50% 50%';return}
+    var W=pueblo.clientWidth,H=pueblo.clientHeight, s=W<560?r.z+.4:r.z;
+    var tx=W/2-s*W*r.x/100, ty=H/2-s*H*r.y/100;
+    tx=Math.min(0,Math.max(W-s*W,tx)); ty=Math.min(0,Math.max(H-s*H,ty));
+    mundo.style.transformOrigin='0 0';
+    mundo.style.transform='translate('+tx+'px,'+ty+'px) scale('+s+')';
+  }
+  function elegir(id,zoom){
+    var r=R.filter(function(x){return x.id===id})[0]; if(!r) return;
+    act=r;
+    [].forEach.call(rubrosBox.children,function(b){var on=b.dataset.id===id;b.setAttribute('aria-pressed',on);if(on&&zoom)b.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'})});
+    [].forEach.call(pinesBox.children,function(p){p.classList.toggle('on',p.dataset.id===id)});
+    if(zoom){
+      if(!hd){hd=1;var im=new Image();im.onload=function(){pbImg.srcset='';pbImg.src=im.src};im.src='img/pueblo-2200.webp'}
+      pueblo.classList.add('zoom'); volver.hidden=false;
+      foco.style.setProperty('--fx',r.x+'%'); foco.style.setProperty('--fy',r.y+'%');
+      encuadre(r);
+    }
+    pintar(r);
+  }
+  function soltar(){
+    pueblo.classList.remove('zoom'); volver.hidden=true; encuadre(null);
+  }
+  volver.addEventListener('click',soltar);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pueblo.classList.contains('zoom'))soltar()});
+  addEventListener('resize',function(){if(pueblo.classList.contains('zoom')&&act)encuadre(act)});
+
+  /* Panel */
+  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function maqueta(r){
+    var cw=.2, ch=Math.min(1,cw*2752/1536);
+    var bx=(r.x/100-cw/2)/(1-cw)*100, by=(r.y/100-ch/2)/(1-ch)*100;
+    bx=Math.max(0,Math.min(100,bx)); by=Math.max(0,Math.min(100,by));
+    return '<div class="maqueta"><div class="vista" role="img" aria-label="Ilustración de '+esc(r.nombre.toLowerCase())+'" style="background-image:url(img/pueblo-1280.webp);background-size:'+(100/cw)+'% auto;background-position:'+bx+'% '+by+'%"></div><p class="sello">Aún no trabajamos con '+r.art+' '+esc(r.nombre.toLowerCase())+'. ¿Será el tuyo?</p></div>';
+  }
+  function pintar(r){
+    var media = r.real
+      ? '<div class="abanico'+(r.id==='transporte'?'':'')+' entra">'+r.fotos.map(function(f){return '<figure><img src="'+f[0]+'" alt="'+esc(f[1])+' de '+(r.id==='hospedaje'?'Hotel D’ Confort':'Control de Flota')+'" decoding="async"><figcaption>'+esc(f[1])+'</figcaption></figure>'}).join('')+'</div>'
+      : maqueta(r);
+    var datos = r.datos ? '<div class="pb-dato">'+r.datos.map(function(d){return '<div><b>'+d[0]+'</b><span>'+esc(d[1])+'</span></div>'}).join('')+'</div>' : '';
+    var acc = '<a class="btn btn-pri" href="'+WA+encodeURIComponent(r.msg)+'" target="_blank" rel="noopener">'+WAICO+(r.real?'Quiero esto para mi negocio':'Quiero ser el primero')+'</a>'
+      + (r.caso?'<a class="btn btn-sec" href="'+r.caso+'">'+r.casoTxt+'</a>':'');
+    panel.className='pb-panel '+(r.real?'real':'prop');
+    panel.innerHTML='<div class="pb-txt"><p class="pb-estado">'+esc(r.estado||'Propuesta para tu '+r.nombre.toLowerCase()+' · aún sin cliente en este rubro')+'</p>'
+      +'<h3>'+esc(r.titulo)+'</h3><p class="pb-dolor">'+esc(r.dolor)+'</p>'
+      +'<ul>'+r.hechos.map(function(h){return '<li>'+CHECK+'<span>'+esc(h)+'</span></li>'}).join('')+'</ul>'
+      +datos+'<div class="pb-acc">'+acc+'</div></div><div class="pb-media">'+media+'</div>';
+    var ab=panel.querySelector('.abanico');
+    if(ab){ if(reduce) ab.classList.remove('entra'); else requestAnimationFrame(function(){requestAnimationFrame(function(){ab.classList.remove('entra')})}); }
+  }
+
+  /* Inclinación 3D con el mouse, el dedo o el celular */
+  function mover(px,py){objetivo.x=(px-.5);objetivo.y=(py-.5)}
+  pueblo.addEventListener('pointermove',function(e){
+    var b=pueblo.getBoundingClientRect(); mover((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height);
+    if(!tocado){tocado=true;pueblo.classList.add('tocado')}
+  });
+  pueblo.addEventListener('pointerleave',function(){objetivo.x=0;objetivo.y=0});
+  addEventListener('deviceorientation',function(e){
+    if(e.gamma==null) return;
+    objetivo.x=Math.max(-.5,Math.min(.5,e.gamma/40)); objetivo.y=Math.max(-.5,Math.min(.5,(e.beta-45)/50));
+  },{passive:true});
+  /* El panel también se inclina un poco con el mouse */
+  panel.addEventListener('pointermove',function(e){
+    var ab=panel.querySelector('.abanico,.maqueta .vista'); if(!ab||e.pointerType!=='mouse') return;
+    var b=panel.getBoundingClientRect(), x=(e.clientX-b.left)/b.width-.5, y=(e.clientY-b.top)/b.height-.5;
+    ab.style.transform=ab.classList.contains('vista')?'rotateX('+(12-y*14)+'deg) rotateY('+(-14+x*20)+'deg)':'rotateY('+(x*14)+'deg) rotateX('+(-y*8)+'deg)';
+  });
+  panel.addEventListener('pointerleave',function(){var ab=panel.querySelector('.abanico,.maqueta .vista');if(ab)ab.style.transform=''});
+
+  var visible=true;
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(pueblo);
+  var t0=performance.now();
+  function bucle(t){
+    if(visible){
+      var ox=objetivo.x, oy=objetivo.y;
+      if(!tocado&&!pueblo.classList.contains('zoom')){ox=Math.sin((t-t0)/2600)*.35;oy=Math.cos((t-t0)/3400)*.18}
+      tilt.x+=(ox-tilt.x)*.06; tilt.y+=(oy-tilt.y)*.06;
+      var k=pueblo.classList.contains('zoom')?.5:1;
+      cam.style.transform='rotateY('+(tilt.x*9*k)+'deg) rotateX('+(-tilt.y*7*k)+'deg) scale(1.06)';
+    }
+    requestAnimationFrame(bucle);
+  }
+  if(!reduce){cam.style.transition='none';requestAnimationFrame(bucle)} else cam.style.transform='scale(1.04)';
+
+  encuadre(null);
+  elegir('hospedaje',false);
 })();
 </script>
 
